@@ -101,6 +101,8 @@
   .row { display: grid; grid-template-columns: 110px 1fr; padding: 7px 0; border-top: 1px dashed var(--tline); }
   .row .k { color: #7c838b; }
   .ok { color: var(--green); }
+  .gh { justify-self: start; color: #7cc7ff; text-decoration: none; border-bottom: 1px dashed #3a5f80; transition: color .2s, border-color .2s; }
+  .gh:hover { color: #fff; border-color: #fff; }
   .amb { color: var(--amber); }
   .cursorbar { display: inline-block; width: 9px; height: 17px; background: var(--green); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
@@ -263,6 +265,7 @@
       <div class="row"><span class="k">audience</span><span>16.8K on X</span></div>
       <div class="row"><span class="k">videos</span><span>made in-house</span></div>
       <div class="row"><span class="k">docs read</span><span>before the post</span></div>
+      <div class="row"><span class="k">github</span><a class="gh" href="https://github.com/kaivornxbt" target="_blank" rel="noopener">kaivornxbt ↗</a></div>
       <div class="row"><span class="k">sleep</span><span><span class="amb">pending</span> <span class="cursorbar"></span></span></div>
     </div>
   </div>
