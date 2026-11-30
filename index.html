@@ -7,17 +7,27 @@
 <meta name="description" content="Kaivorn reads what AI ships and posts the numbers. Daily AI and onchain breakdowns on X, with in-house motion videos. Open for campaigns." />
 <meta property="og:title" content="Kaivorn · AI × onchain research" />
 <meta property="og:description" content="Daily AI and onchain breakdowns with the numbers. Open for campaigns." />
-<meta property="og:image" content="media/kai.jpg" />
+<meta property="og:image" content="https://kaivornxbt.github.io/media/kai.jpg" />
 <meta name="twitter:card" content="summary" />
 <link rel="icon" href="media/kai.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet" />
+<script>
+  // theme before paint: saved choice, else system
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('kv-theme'); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 <style>
   :root {
     --bg: #eceae6;
     --paper: #f6f5f2;
     --ink: #121212;
+    --body: #33322f;
     --mute: #6c6a66;
     --line: #d6d3cc;
     --term: #121417;
@@ -25,43 +35,65 @@
     --tline: #2a2e34;
     --green: #22c55e;
     --amber: #f5b13d;
-    --pink: #ff6fae;
+    --navbg: rgba(236, 234, 230, .86);
+    --shadow: rgba(0, 0, 0, .35);
     --sans: "Instrument Sans", system-ui, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, monospace;
   }
+  :root[data-theme="dark"] {
+    --bg: #0d0e10;
+    --paper: #15171a;
+    --ink: #f1f1ee;
+    --body: #c9cbc8;
+    --mute: #8a8f95;
+    --line: #26292e;
+    --term: #16191d;
+    --term2: #1d2126;
+    --tline: #2c3138;
+    --navbg: rgba(13, 14, 16, .82);
+    --shadow: rgba(0, 0, 0, .7);
+  }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; transition: background .35s, color .35s; }
   a { color: inherit; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  .mono { font-family: var(--mono); }
   .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 
   /* nav */
-  nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  nav { position: sticky; top: 0; z-index: 20; background: var(--navbg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
   .brand { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-weight: 700; text-decoration: none; }
   .brand img { width: 28px; height: 28px; border-radius: 50%; }
   .links { display: flex; gap: 26px; font-size: 14px; }
-  .links a { text-decoration: none; color: var(--mute); }
+  .links a { text-decoration: none; color: var(--mute); transition: color .2s; }
   .links a:hover { color: var(--ink); }
-  .pill { font-family: var(--mono); font-size: 12px; padding: 7px 12px; border-radius: 99px; background: var(--ink); color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 30%, transparent); }
+  .navr { display: flex; align-items: center; gap: 10px; }
+  .pill { font-family: var(--mono); font-size: 12px; padding: 7px 12px; border-radius: 99px; background: var(--ink); color: var(--bg); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 30%, transparent); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--green) 0%, transparent); } }
+  .theme { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; transition: transform .3s; }
+  .theme:hover { transform: rotate(20deg); }
+  .theme svg { width: 17px; height: 17px; }
+  .theme .moon { display: none; }
+  :root[data-theme="dark"] .theme .sun { display: none; }
+  :root[data-theme="dark"] .theme .moon { display: block; }
 
   /* hero */
   .hero { padding: 84px 0 64px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
   .hero h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.02; letter-spacing: -.035em; margin: 18px 0 22px; font-weight: 700; }
   .hero h1 .soft { color: var(--mute); }
   .kanji { font-family: "Noto Serif JP", serif; font-weight: 600; }
-  .hero p { font-size: 19px; line-height: 1.55; color: #33322f; max-width: 34em; margin: 0 0 30px; }
+  .hero p { font-size: 19px; line-height: 1.55; color: var(--body); max-width: 34em; margin: 0 0 30px; }
   .cta { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn { font-weight: 600; font-size: 15px; padding: 14px 20px; border-radius: 12px; text-decoration: none; border: 1.5px solid var(--ink); }
-  .btn.solid { background: var(--ink); color: #fff; }
-  .btn:hover { transform: translateY(-1px); }
+  .btn { font-weight: 600; font-size: 15px; padding: 14px 20px; border-radius: 12px; text-decoration: none; border: 1.5px solid var(--ink); transition: transform .2s, box-shadow .2s; }
+  .btn.solid { background: var(--ink); color: var(--bg); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px var(--shadow); }
 
-  .term { background: var(--term); color: #e6e8ea; border-radius: 18px; padding: 22px 22px 26px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.35); font-family: var(--mono); font-size: 14px; position: relative; }
+  .term { background: var(--term); color: #e6e8ea; border-radius: 18px; padding: 22px 22px 26px; box-shadow: 0 30px 60px -20px var(--shadow); font-family: var(--mono); font-size: 14px; border: 1px solid var(--tline); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
   .term .bar { display: flex; gap: 7px; margin-bottom: 18px; }
   .term .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3f46; display: block; }
+  .term .bar i:nth-child(1) { background: #ff5f57; } .term .bar i:nth-child(2) { background: #febc2e; } .term .bar i:nth-child(3) { background: #28c840; }
   .term .who { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
   .term .who img { width: 64px; height: 64px; border-radius: 50%; border: 2px solid #2f343b; }
   .term .who b { display: block; font-size: 16px; color: #fff; }
@@ -70,7 +102,7 @@
   .row .k { color: #7c838b; }
   .ok { color: var(--green); }
   .amb { color: var(--amber); }
-  .cursor { display: inline-block; width: 9px; height: 17px; background: var(--green); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  .cursorbar { display: inline-block; width: 9px; height: 17px; background: var(--green); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
 
   /* stats */
@@ -85,44 +117,79 @@
   .head h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -.03em; margin: 8px 0 0; line-height: 1.05; }
   .head p { color: var(--mute); max-width: 26em; margin: 0; line-height: 1.5; }
 
+  /* reveal on scroll */
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .rv.in { opacity: 1; transform: none; }
+
   /* research log */
   .log { border-top: 1px solid var(--ink); }
-  .entry { display: grid; grid-template-columns: 90px 1fr 170px; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .entry { display: grid; grid-template-columns: 90px 1fr 170px; gap: 24px; padding: 22px 12px; margin: 0 -12px; border-bottom: 1px solid var(--line); align-items: baseline; text-decoration: none; border-radius: 10px; transition: background .25s, padding .25s; position: relative; }
+  .entry:hover { background: var(--paper); }
   .entry .date { font-family: var(--mono); font-size: 13px; color: var(--mute); }
   .entry h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.01em; }
-  .entry p { margin: 0; color: #4a4945; line-height: 1.5; font-size: 15px; }
-  .entry .num { font-family: var(--mono); font-weight: 700; font-size: 22px; text-align: right; }
+  .entry p { margin: 0; color: var(--body); line-height: 1.5; font-size: 15px; }
+  .entry .num { font-family: var(--mono); font-weight: 700; font-size: 22px; text-align: right; transition: color .25s; }
+  .entry:hover .num { color: var(--green); }
+  .entry .go { font-family: var(--mono); font-size: 12px; color: var(--mute); opacity: 0; transition: opacity .25s; margin-left: 8px; }
+  .entry:hover .go { opacity: 1; }
   .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--line); border-radius: 99px; color: var(--mute); margin-left: 8px; vertical-align: 2px; }
 
   /* videos */
   .vids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .vid { background: var(--term); border-radius: 16px; overflow: hidden; position: relative; }
-  .vid video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
-  .vid .cap { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 12px; color: #fff; }
-  .vid .cap span { background: rgba(0,0,0,.55); backdrop-filter: blur(6px); padding: 6px 10px; border-radius: 8px; }
+  .vid { background: var(--term); border-radius: 16px; overflow: hidden; position: relative; display: block; text-decoration: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+  .vid:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -18px var(--shadow); }
+  .vid video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .vid:hover video { transform: scale(1.04); }
+  .vid .cap { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 12px; color: #fff; gap: 8px; }
+  .vid .cap span { background: rgba(0,0,0,.6); backdrop-filter: blur(6px); padding: 6px 10px; border-radius: 8px; }
+  .vid .cap .x { opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .3s; }
+  .vid:hover .cap .x { opacity: 1; transform: none; }
 
   /* services */
-  .svc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px; min-height: 220px; }
-  .card .n { font-family: var(--mono); font-size: 12px; color: var(--mute); }
+  .svc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; perspective: 900px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px; min-height: 220px; position: relative; overflow: hidden; transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, box-shadow .35s; transform-style: preserve-3d; }
+  .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--green) 16%, transparent), transparent 60%); opacity: 0; transition: opacity .35s; pointer-events: none; }
+  .card::after { content: ""; position: absolute; left: 24px; right: 24px; bottom: 0; height: 3px; background: var(--green); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  .card:hover { border-color: color-mix(in srgb, var(--green) 45%, var(--line)); box-shadow: 0 20px 40px -22px var(--shadow); }
+  .card:hover::before { opacity: 1; }
+  .card:hover::after { transform: scaleX(1); }
+  .card .n { font-family: var(--mono); font-size: 12px; color: var(--mute); transition: color .3s; }
+  .card:hover .n { color: var(--green); }
   .card h3 { margin: 6px 0 0; font-size: 21px; letter-spacing: -.01em; }
-  .card p { margin: 0; color: #4a4945; line-height: 1.5; font-size: 15px; }
+  .card p { margin: 0; color: var(--body); line-height: 1.5; font-size: 15px; }
 
   /* campaigns */
   .brands { display: flex; flex-wrap: wrap; gap: 10px; }
-  .brands span { font-family: var(--mono); font-size: 15px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); }
+  .brands a { font-family: var(--mono); font-size: 14px; padding: 9px 15px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: transform .2s, border-color .2s, background .2s, color .2s; }
+  .brands a .ar { font-size: 11px; opacity: 0; width: 0; overflow: hidden; transition: opacity .2s, width .2s; }
+  .brands a:hover { transform: translateY(-2px); border-color: var(--ink); background: var(--ink); color: var(--bg); }
+  .brands a:hover .ar { opacity: 1; width: 10px; }
 
   /* contact */
-  .contact { margin: 88px 0 0; background: var(--term); color: #fff; border-radius: 24px; padding: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .contact { margin: 88px 0 0; background: var(--term); color: #fff; border-radius: 24px; padding: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; border: 1px solid var(--tline); }
   .contact h2 { font-size: clamp(32px, 4.4vw, 52px); letter-spacing: -.03em; line-height: 1.02; margin: 12px 0 18px; }
   .contact p { color: #a9afb6; line-height: 1.55; margin: 0; }
   .ch { display: flex; flex-direction: column; gap: 12px; }
-  .ch a { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border: 1px solid var(--tline); border-radius: 14px; text-decoration: none; background: var(--term2); }
-  .ch a:hover { border-color: var(--green); }
+  .ch a { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border: 1px solid var(--tline); border-radius: 14px; text-decoration: none; background: var(--term2); transition: border-color .25s, transform .25s; }
+  .ch a:hover { border-color: var(--green); transform: translateX(4px); }
   .ch b { font-size: 17px; }
   .ch span { font-family: var(--mono); font-size: 13px; color: #8b929a; }
 
   footer { padding: 40px 0 56px; display: flex; justify-content: space-between; color: var(--mute); font-family: var(--mono); font-size: 12px; }
+
+  /* custom cursor (fine pointers only) */
+  .cur, .cur-ring { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 100; border-radius: 50%; opacity: 0; transition: opacity .3s; }
+  .cur { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--green); box-shadow: 0 0 12px 2px color-mix(in srgb, var(--green) 70%, transparent); }
+  .cur-ring { width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1.5px solid color-mix(in srgb, var(--green) 70%, transparent); transition: opacity .3s, width .25s, height .25s, margin .25s, background .25s, border-color .25s; }
+  .cur-ring.hov { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: color-mix(in srgb, var(--green) 12%, transparent); border-color: var(--green); }
+  .cur-ring.down { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+  .burst { position: fixed; pointer-events: none; z-index: 99; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 2px solid var(--green); animation: burst .6s cubic-bezier(.2,.8,.2,1) forwards; }
+  .spark { position: fixed; pointer-events: none; z-index: 99; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: var(--green); animation: spark .55s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes burst { to { transform: scale(7); opacity: 0; } }
+  @keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(.3); opacity: 0; } }
+  @media (hover: hover) and (pointer: fine) {
+    body.cursor-on, body.cursor-on a, body.cursor-on button { cursor: none; }
+  }
 
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; padding-top: 48px; gap: 36px; }
@@ -137,16 +204,24 @@
   }
   @media (max-width: 600px) {
     .wrap { padding: 0 16px; }
+    .pill .t { display: none; }
     .entry { grid-template-columns: 1fr; gap: 6px; }
     .entry .num { text-align: left; }
+    .entry .go { display: none; }
     .vids { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .vid .cap { font-size: 11px; left: 8px; right: 8px; bottom: 8px; }
+    .vid .cap .x { display: none; }
     .svc { grid-template-columns: 1fr; }
     .head { flex-direction: column; align-items: start; }
     .stat b { font-size: 28px; }
     .row { grid-template-columns: 92px 1fr; }
     footer { flex-direction: column; gap: 8px; }
   }
-  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cursorbar, .dot { animation: none; }
+    .rv { opacity: 1; transform: none; transition: none; }
+    * { transition-duration: .01ms !important; }
+  }
 </style>
 </head>
 <body>
@@ -157,9 +232,15 @@
       <a href="#research">Research</a>
       <a href="#videos">Videos</a>
       <a href="#services">Services</a>
-      <a href="#campaigns">Campaigns</a>
+      <a href="#campaigns">Projects</a>
     </div>
-    <a class="pill" href="#contact"><i class="dot"></i>open for campaigns</a>
+    <div class="navr">
+      <button class="theme" id="theme" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="pill" href="#contact"><i class="dot"></i><span class="t">open for campaigns</span></a>
+    </div>
   </div>
 </nav>
 
@@ -174,7 +255,7 @@
         <a class="btn" href="https://x.com/kaivornxbt" target="_blank" rel="noopener">Follow on X</a>
       </div>
     </div>
-    <div class="term" aria-label="Kaivorn status">
+    <div class="term" id="term" aria-label="Kaivorn status">
       <div class="bar"><i></i><i></i><i></i></div>
       <div class="who"><img src="media/kai.jpg" alt="Kaivorn" /><div><b>Kaivorn</b><span>@kaivornxbt</span></div></div>
       <div class="row"><span class="k">focus</span><span>ai research · onchain</span></div>
@@ -182,53 +263,53 @@
       <div class="row"><span class="k">audience</span><span>16.8K on X</span></div>
       <div class="row"><span class="k">videos</span><span>made in-house</span></div>
       <div class="row"><span class="k">docs read</span><span>before the post</span></div>
-      <div class="row"><span class="k">sleep</span><span><span class="amb">pending</span> <span class="cursor"></span></span></div>
+      <div class="row"><span class="k">sleep</span><span><span class="amb">pending</span> <span class="cursorbar"></span></span></div>
     </div>
   </div>
 
-  <div class="stats">
+  <div class="stats rv">
     <div class="stat"><b>16.8K</b><span>followers on X</span></div>
     <div class="stat"><b>Daily</b><span>AI and onchain posts</span></div>
-    <div class="stat"><b>40+</b><span>brand campaigns</span></div>
+    <div class="stat"><b>50+</b><span>projects covered</span></div>
     <div class="stat"><b>100%</b><span>original video, no reposts</span></div>
   </div>
 
   <section id="research">
-    <div class="head">
+    <div class="head rv">
       <div><div class="kicker">research log</div><h2>Recent breakdowns</h2></div>
       <p>Every post starts from the primary source: the paper, the filing, the engineering blog. Numbers first, take second.</p>
     </div>
-    <div class="log">
-      <div class="entry"><div class="date">Nov 29</div><div><h3>Claude rewrote the API that serves Claude<span class="tag">ai eng</span></h3><p>Anthropic moved its Messages API from Python to Rust without taking it offline. 99.6% production match, and an audit that caught 100+ weakened tests.</p></div><div class="num">−70% CPU</div></div>
-      <div class="entry"><div class="date">Nov 26</div><div><h3>The FCC approved a million AI satellites<span class="tag">ai infra</span></h3><p>SpaceX's Starmind, solar-powered compute in orbit. Roughly 50x everything orbiting Earth today, fully deployed by 2040.</p></div><div class="num">1,000,000</div></div>
-      <div class="entry"><div class="date">Nov 24</div><div><h3>AI agents designed a CPU from scratch<span class="tag">hardware</span></h3><p>Architect Labs' Frostbite: new instruction set, spec and circuit by agents. 6.02x on tuning workloads, 3.83x on unseen ones, simulator only.</p></div><div class="num">4.59x perf/W</div></div>
-      <div class="entry"><div class="date">Nov 23</div><div><h3>"Zero data retention" got tested with bait keys<span class="tag">security</span></h3><p>Dragos sent about 2 million prompts carrying fake AWS keys. Some were tried within hours, and OpenRouter pulled 125 endpoints.</p></div><div class="num">2M prompts</div></div>
-      <div class="entry"><div class="date">Nov 21</div><div><h3>Nvidia's record quarter and worst day, same week<span class="tag">markets</span></h3><p>$115.8B in revenue, $130B guided, then −14% in one session. The chips still ship, the story stopped selling.</p></div><div class="num">$115.8B</div></div>
-      <div class="entry"><div class="date">Nov 20</div><div><h3>Anthropic's first close, called by the crowd<span class="tag">odds desk</span></h3><p>$97.17 on day one, about $1.28T, right inside the bracket prediction markets priced at 52.4% while headlines said $2T.</p></div><div class="num">$1.28T</div></div>
+    <div class="log rv">
+      <a class="entry" href="https://x.com/kaivornxbt/status/2127057321863844163" target="_blank" rel="noopener"><div class="date">Nov 29</div><div><h3>Claude rewrote the API that serves Claude<span class="tag">ai eng</span><span class="go">read on X ↗</span></h3><p>Anthropic moved its Messages API from Python to Rust without taking it offline. 99.6% production match, and an audit that caught 100+ weakened tests.</p></div><div class="num">−70% CPU</div></a>
+      <a class="entry" href="https://x.com/kaivornxbt/status/2126038763599954088" target="_blank" rel="noopener"><div class="date">Nov 26</div><div><h3>The FCC approved a million AI satellites<span class="tag">ai infra</span><span class="go">read on X ↗</span></h3><p>SpaceX's Starmind, solar-powered compute in orbit. Roughly 50x everything orbiting Earth today, fully deployed by 2040.</p></div><div class="num">1,000,000</div></a>
+      <a class="entry" href="https://x.com/kaivornxbt/status/2125257306208157831" target="_blank" rel="noopener"><div class="date">Nov 24</div><div><h3>AI agents designed a CPU from scratch<span class="tag">hardware</span><span class="go">read on X ↗</span></h3><p>Architect Labs' Frostbite: new instruction set, spec and circuit by agents. 6.02x on tuning workloads, 3.83x on unseen ones, simulator only.</p></div><div class="num">4.59x perf/W</div></a>
+      <a class="entry" href="https://x.com/kaivornxbt/status/2124912055429783603" target="_blank" rel="noopener"><div class="date">Nov 23</div><div><h3>"Zero data retention" got tested with bait keys<span class="tag">security</span><span class="go">read on X ↗</span></h3><p>Dragos sent about 2 million prompts carrying fake AWS keys. Some were tried within hours, and OpenRouter pulled 125 endpoints.</p></div><div class="num">2M prompts</div></a>
+      <a class="entry" href="https://x.com/kaivornxbt/status/2124202656507793741" target="_blank" rel="noopener"><div class="date">Nov 21</div><div><h3>Nvidia's record quarter and worst day, same week<span class="tag">markets</span><span class="go">read on X ↗</span></h3><p>$115.8B in revenue, $130B guided, then −14% in one session. The chips still ship, the story stopped selling.</p></div><div class="num">$115.8B</div></a>
+      <a class="entry" href="https://x.com/kaivornxbt/status/2123784684651819198" target="_blank" rel="noopener"><div class="date">Nov 20</div><div><h3>Anthropic's first close, called by the crowd<span class="tag">odds desk</span><span class="go">read on X ↗</span></h3><p>$97.17 on day one, about $1.28T, right inside the bracket prediction markets priced at 52.4% while headlines said $2T.</p></div><div class="num">$1.28T</div></a>
     </div>
   </section>
 
   <section id="videos">
-    <div class="head">
+    <div class="head rv">
       <div><div class="kicker">motion</div><h2>Every video, a new look</h2></div>
-      <p>I design and animate the videos for my posts myself, with original visuals and licensed music. No templates, no two alike.</p>
+      <p>I design and animate the videos for my posts myself, with original visuals and licensed music. Tap any of them to see the post.</p>
     </div>
-    <div class="vids">
-      <div class="vid"><video src="media/rust.mp4" poster="media/rust.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>Python → Rust</span></div></div>
-      <div class="vid"><video src="media/starmind.mp4" poster="media/starmind.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>1M satellites</span></div></div>
-      <div class="vid"><video src="media/frostbite.mp4" poster="media/frostbite.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>AI-designed CPU</span></div></div>
-      <div class="vid"><video src="media/neon.mp4" poster="media/neon.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>DeFi lending loop</span></div></div>
-      <div class="vid"><video src="media/doorpolicy.mp4" poster="media/doorpolicy.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>RWA chain</span></div></div>
-      <div class="vid"><video src="media/swatchbook.mp4" poster="media/swatchbook.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>Community design</span></div></div>
+    <div class="vids rv">
+      <a class="vid" href="https://x.com/kaivornxbt/status/2127057321863844163" target="_blank" rel="noopener"><video src="media/rust.mp4" poster="media/rust.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>Python → Rust</span><span class="x">view post ↗</span></div></a>
+      <a class="vid" href="https://x.com/kaivornxbt/status/2126038763599954088" target="_blank" rel="noopener"><video src="media/starmind.mp4" poster="media/starmind.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>1M satellites</span><span class="x">view post ↗</span></div></a>
+      <a class="vid" href="https://x.com/kaivornxbt/status/2125257306208157831" target="_blank" rel="noopener"><video src="media/frostbite.mp4" poster="media/frostbite.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>AI-designed CPU</span><span class="x">view post ↗</span></div></a>
+      <a class="vid" href="https://x.com/kaivornxbt/status/2126114971272552803" target="_blank" rel="noopener"><video src="media/neon.mp4" poster="media/neon.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>DeFi lending loop</span><span class="x">view post ↗</span></div></a>
+      <a class="vid" href="https://x.com/kaivornxbt/status/2126561476219461800" target="_blank" rel="noopener"><video src="media/doorpolicy.mp4" poster="media/doorpolicy.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>RWA chain</span><span class="x">view post ↗</span></div></a>
+      <a class="vid" href="https://x.com/kaivornxbt/status/2125376590708101521" target="_blank" rel="noopener"><video src="media/swatchbook.mp4" poster="media/swatchbook.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>Community design</span><span class="x">view post ↗</span></div></a>
     </div>
   </section>
 
   <section id="services">
-    <div class="head">
+    <div class="head rv">
       <div><div class="kicker">work with me</div><h2>What I can do for you</h2></div>
       <p>Paid posts carry X's paid partnership label. I only take products I can explain honestly to my audience.</p>
     </div>
-    <div class="svc">
+    <div class="svc rv">
       <div class="card"><div class="n">01</div><h3>Sponsored post or quote</h3><p>A post or QRT in my own voice, built around one real number or detail of your product, not a pasted press release.</p></div>
       <div class="card"><div class="n">02</div><h3>Post + custom video</h3><p>The same post with a 20–30s motion video made for it: your story, my design, synced to licensed music.</p></div>
       <div class="card"><div class="n">03</div><h3>Long breakdown</h3><p>An X Article or thread that walks through how your product works, with the mechanics and the numbers.</p></div>
@@ -237,16 +318,14 @@
   </section>
 
   <section id="campaigns">
-    <div class="head">
-      <div><div class="kicker">campaigns</div><h2>Projects I've posted for</h2></div>
-      <p>A selection of brands and protocols I've run campaigns with on X.</p>
+    <div class="head rv">
+      <div><div class="kicker">projects</div><h2>Projects I've posted about</h2></div>
+      <p>Exchanges, chains, AI tools and protocols I've covered or run campaigns with on X. Tap one to see who they are.</p>
     </div>
-    <div class="brands">
-      <span>Vellum</span><span>GRVT</span><span>SQD</span><span>GMGN</span><span>Halo</span><span>FX100</span><span>RNT Protocol</span><span>MMIX</span><span>Housebets</span><span>Outcome</span><span>Workmate</span><span>over.computer</span><span>QuantAI</span><span>DoubleZero</span><span>ero</span><span>Glider</span>
-    </div>
+    <div class="brands rv" id="brands"></div>
   </section>
 
-  <div class="contact" id="contact">
+  <div class="contact rv" id="contact">
     <div>
       <div class="kicker" style="color:#8b929a">contact</div>
       <h2>Got something worth posting about?</h2>
@@ -263,5 +342,111 @@
     <span><a href="https://github.com/kaivornxbt">github.com/kaivornxbt</a></span>
   </footer>
 </main>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="ring"></div>
+
+<script>
+(function () {
+  // projects: name + X handle
+  var P = [
+    ['MEXC','MEXC'],['Base','base'],['Injective','injective'],['Polymarket','Polymarket'],['Kalshi','Kalshi'],
+    ['Virtuals','virtuals_io'],['World Liberty','worldlibertyfi'],['GMGN','gmgnai'],['GRVT','grvt_io'],['SQD','HelloSQD'],
+    ['Monad','monad'],['Metaplex','metaplex'],['Midnight','MidnightNtwrk'],['Goldfinch','goldfinch_fi'],['LimeWire','limewire'],
+    ['Sky','skymoney'],['Huddle01','huddle01com'],['Fhenix','fhenix'],['Wallchain','wallchain'],['Creatify','Creatify_AI'],
+    ['HeyElsa','HeyElsaAI'],['Treasure','Treasure_DAO'],['Warden','wardenprotocol'],['DoubleZero','doublezero'],['Vellum','vellum_ai'],
+    ['FX100','FX100Perp'],['RNT Protocol','rntprotocol'],['MMIX','MMIX_io'],['Housebets','housebets'],['ero','earnos_io'],
+    ['Workclaw','workclaw'],['Workmate','workmate'],['over.computer','overdotcomputer'],['Paradyze','paradyzefi'],['BluWhale','bluwhaleai'],
+    ['heyAura','heyaura'],['Klout','kloutgg'],['IXS','IxsFinance'],['Keyring','KeyringNetwork'],['Cluster Protocol','ClusterProtocol'],
+    ['CodeXero','CodeXero_xyz'],['YieldNest','YieldNestFi'],['Turtle','turtledotxyz'],['Glider','glider__'],['Canborsa','canborsa_dex'],
+    ['ARES','arespro'],['The Quants','nftquants'],['Space','intodotspace'],['Unicity','unicity_labs'],['Alignerz','alignerz_labs']
+  ];
+  var box = document.getElementById('brands');
+  P.forEach(function (p) {
+    var a = document.createElement('a');
+    a.href = 'https://x.com/' + p[1];
+    a.target = '_blank'; a.rel = 'noopener';
+    a.title = '@' + p[1];
+    a.innerHTML = p[0] + '<span class="ar">↗</span>';
+    box.appendChild(a);
+  });
+
+  // theme toggle
+  document.getElementById('theme').addEventListener('click', function () {
+    var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('kv-theme', t); } catch (e) {}
+  });
+
+  // reveal on scroll
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 }) : null;
+  document.querySelectorAll('.rv').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // service cards: glow follows the mouse + slight tilt
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--mx', (x * 100) + '%');
+      c.style.setProperty('--my', (y * 100) + '%');
+      if (!reduce) c.style.transform = 'translateY(-6px) rotateX(' + ((0.5 - y) * 8) + 'deg) rotateY(' + ((x - 0.5) * 8) + 'deg)';
+    });
+    c.addEventListener('mouseleave', function () { c.style.transform = ''; });
+  });
+
+  // hero terminal: gentle tilt toward the mouse
+  var term = document.getElementById('term');
+  if (fine && !reduce) {
+    document.querySelector('.hero').addEventListener('mousemove', function (e) {
+      var r = term.getBoundingClientRect();
+      var x = (e.clientX - (r.left + r.width / 2)) / innerWidth, y = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+      term.style.transform = 'perspective(900px) rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg)';
+    });
+    document.querySelector('.hero').addEventListener('mouseleave', function () { term.style.transform = ''; });
+  }
+
+  // custom cursor
+  var cur = document.getElementById('cur'), ring = document.getElementById('ring');
+  if (fine) {
+    document.body.classList.add('cursor-on');
+    var mx = -100, my = -100, rx = -100, ry = -100;
+    addEventListener('mousemove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      cur.style.opacity = ring.style.opacity = 1;
+      cur.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+    });
+    document.addEventListener('mouseleave', function () { cur.style.opacity = ring.style.opacity = 0; });
+    (function loop() {
+      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+      requestAnimationFrame(loop);
+    })();
+    document.addEventListener('mouseover', function (e) { if (e.target.closest('a,button,.card')) ring.classList.add('hov'); });
+    document.addEventListener('mouseout', function (e) { if (e.target.closest('a,button,.card')) ring.classList.remove('hov'); });
+    addEventListener('mousedown', function () { ring.classList.add('down'); });
+    addEventListener('mouseup', function () { ring.classList.remove('down'); });
+  }
+
+  // click burst (mouse and touch)
+  if (!reduce) {
+    addEventListener('pointerdown', function (e) {
+      var b = document.createElement('div');
+      b.className = 'burst'; b.style.left = e.clientX + 'px'; b.style.top = e.clientY + 'px';
+      document.body.appendChild(b); setTimeout(function () { b.remove(); }, 650);
+      for (var i = 0; i < 8; i++) {
+        var s = document.createElement('div'), a = (i / 8) * Math.PI * 2, d = 22 + Math.random() * 14;
+        s.className = 'spark'; s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+        s.style.setProperty('--dx', Math.cos(a) * d + 'px'); s.style.setProperty('--dy', Math.sin(a) * d + 'px');
+        document.body.appendChild(s); (function (n) { setTimeout(function () { n.remove(); }, 600); })(s);
+      }
+    });
+  }
+})();
+</script>
 </body>
 </html>
