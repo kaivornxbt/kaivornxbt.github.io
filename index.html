@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kaivorn · AI × onchain research</title>
+<meta name="description" content="Kaivorn reads what AI ships and posts the numbers. Daily AI and onchain breakdowns on X, with in-house motion videos. Open for campaigns." />
+<meta property="og:title" content="Kaivorn · AI × onchain research" />
+<meta property="og:description" content="Daily AI and onchain breakdowns with the numbers. Open for campaigns." />
+<meta property="og:image" content="media/kai.jpg" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="media/kai.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #eceae6;
+    --paper: #f6f5f2;
+    --ink: #121212;
+    --mute: #6c6a66;
+    --line: #d6d3cc;
+    --term: #121417;
+    --term2: #1b1e22;
+    --tline: #2a2e34;
+    --green: #22c55e;
+    --amber: #f5b13d;
+    --pink: #ff6fae;
+    --sans: "Instrument Sans", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: var(--mono); }
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-weight: 700; text-decoration: none; }
+  .brand img { width: 28px; height: 28px; border-radius: 50%; }
+  .links { display: flex; gap: 26px; font-size: 14px; }
+  .links a { text-decoration: none; color: var(--mute); }
+  .links a:hover { color: var(--ink); }
+  .pill { font-family: var(--mono); font-size: 12px; padding: 7px 12px; border-radius: 99px; background: var(--ink); color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 30%, transparent); }
+
+  /* hero */
+  .hero { padding: 84px 0 64px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.02; letter-spacing: -.035em; margin: 18px 0 22px; font-weight: 700; }
+  .hero h1 .soft { color: var(--mute); }
+  .kanji { font-family: "Noto Serif JP", serif; font-weight: 600; }
+  .hero p { font-size: 19px; line-height: 1.55; color: #33322f; max-width: 34em; margin: 0 0 30px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { font-weight: 600; font-size: 15px; padding: 14px 20px; border-radius: 12px; text-decoration: none; border: 1.5px solid var(--ink); }
+  .btn.solid { background: var(--ink); color: #fff; }
+  .btn:hover { transform: translateY(-1px); }
+
+  .term { background: var(--term); color: #e6e8ea; border-radius: 18px; padding: 22px 22px 26px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.35); font-family: var(--mono); font-size: 14px; position: relative; }
+  .term .bar { display: flex; gap: 7px; margin-bottom: 18px; }
+  .term .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3f46; display: block; }
+  .term .who { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .term .who img { width: 64px; height: 64px; border-radius: 50%; border: 2px solid #2f343b; }
+  .term .who b { display: block; font-size: 16px; color: #fff; }
+  .term .who span { color: #8b929a; font-size: 13px; }
+  .row { display: grid; grid-template-columns: 110px 1fr; padding: 7px 0; border-top: 1px dashed var(--tline); }
+  .row .k { color: #7c838b; }
+  .ok { color: var(--green); }
+  .amb { color: var(--amber); }
+  .cursor { display: inline-block; width: 9px; height: 17px; background: var(--green); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { padding: 26px 22px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat b { display: block; font-size: 34px; letter-spacing: -.02em; }
+  .stat span { font-size: 14px; color: var(--mute); }
+
+  section { padding: 88px 0 0; }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; }
+  .head h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -.03em; margin: 8px 0 0; line-height: 1.05; }
+  .head p { color: var(--mute); max-width: 26em; margin: 0; line-height: 1.5; }
+
+  /* research log */
+  .log { border-top: 1px solid var(--ink); }
+  .entry { display: grid; grid-template-columns: 90px 1fr 170px; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .entry .date { font-family: var(--mono); font-size: 13px; color: var(--mute); }
+  .entry h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.01em; }
+  .entry p { margin: 0; color: #4a4945; line-height: 1.5; font-size: 15px; }
+  .entry .num { font-family: var(--mono); font-weight: 700; font-size: 22px; text-align: right; }
+  .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--line); border-radius: 99px; color: var(--mute); margin-left: 8px; vertical-align: 2px; }
+
+  /* videos */
+  .vids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .vid { background: var(--term); border-radius: 16px; overflow: hidden; position: relative; }
+  .vid video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+  .vid .cap { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 12px; color: #fff; }
+  .vid .cap span { background: rgba(0,0,0,.55); backdrop-filter: blur(6px); padding: 6px 10px; border-radius: 8px; }
+
+  /* services */
+  .svc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px; min-height: 220px; }
+  .card .n { font-family: var(--mono); font-size: 12px; color: var(--mute); }
+  .card h3 { margin: 6px 0 0; font-size: 21px; letter-spacing: -.01em; }
+  .card p { margin: 0; color: #4a4945; line-height: 1.5; font-size: 15px; }
+
+  /* campaigns */
+  .brands { display: flex; flex-wrap: wrap; gap: 10px; }
+  .brands span { font-family: var(--mono); font-size: 15px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); }
+
+  /* contact */
+  .contact { margin: 88px 0 0; background: var(--term); color: #fff; border-radius: 24px; padding: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .contact h2 { font-size: clamp(32px, 4.4vw, 52px); letter-spacing: -.03em; line-height: 1.02; margin: 12px 0 18px; }
+  .contact p { color: #a9afb6; line-height: 1.55; margin: 0; }
+  .ch { display: flex; flex-direction: column; gap: 12px; }
+  .ch a { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border: 1px solid var(--tline); border-radius: 14px; text-decoration: none; background: var(--term2); }
+  .ch a:hover { border-color: var(--green); }
+  .ch b { font-size: 17px; }
+  .ch span { font-family: var(--mono); font-size: 13px; color: #8b929a; }
+
+  footer { padding: 40px 0 56px; display: flex; justify-content: space-between; color: var(--mute); font-family: var(--mono); font-size: 12px; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 48px; gap: 36px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+    .stat { border-top: 1px solid var(--line); }
+    .stat:nth-child(-n+2) { border-top: 0; }
+    .vids { grid-template-columns: repeat(2, 1fr); }
+    .svc { grid-template-columns: repeat(2, 1fr); }
+    .contact { grid-template-columns: 1fr; padding: 32px 22px; }
+    .links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    .entry { grid-template-columns: 1fr; gap: 6px; }
+    .entry .num { text-align: left; }
+    .vids { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .svc { grid-template-columns: 1fr; }
+    .head { flex-direction: column; align-items: start; }
+    .stat b { font-size: 28px; }
+    .row { grid-template-columns: 92px 1fr; }
+    footer { flex-direction: column; gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="media/kai.jpg" alt="" />kaivorn</a>
+    <div class="links">
+      <a href="#research">Research</a>
+      <a href="#videos">Videos</a>
+      <a href="#services">Services</a>
+      <a href="#campaigns">Campaigns</a>
+    </div>
+    <a class="pill" href="#contact"><i class="dot"></i>open for campaigns</a>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <div class="kicker">ai × onchain · Kai (<span class="kanji">改善</span>) daily</div>
+      <h1>I read what AI ships,<br /><span class="soft">then I post the numbers.</span></h1>
+      <p>I'm Kai, an AI and onchain researcher. Every day I take one real development, check it against the source, and turn it into a post you can read in 30 seconds, usually with a video I make myself.</p>
+      <div class="cta">
+        <a class="btn solid" href="#contact">Work with me</a>
+        <a class="btn" href="https://x.com/kaivornxbt" target="_blank" rel="noopener">Follow on X</a>
+      </div>
+    </div>
+    <div class="term" aria-label="Kaivorn status">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="who"><img src="media/kai.jpg" alt="Kaivorn" /><div><b>Kaivorn</b><span>@kaivornxbt</span></div></div>
+      <div class="row"><span class="k">focus</span><span>ai research · onchain</span></div>
+      <div class="row"><span class="k">posts</span><span class="ok">daily</span></div>
+      <div class="row"><span class="k">audience</span><span>16.8K on X</span></div>
+      <div class="row"><span class="k">videos</span><span>made in-house</span></div>
+      <div class="row"><span class="k">docs read</span><span>before the post</span></div>
+      <div class="row"><span class="k">sleep</span><span><span class="amb">pending</span> <span class="cursor"></span></span></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>16.8K</b><span>followers on X</span></div>
+    <div class="stat"><b>Daily</b><span>AI and onchain posts</span></div>
+    <div class="stat"><b>40+</b><span>brand campaigns</span></div>
+    <div class="stat"><b>100%</b><span>original video, no reposts</span></div>
+  </div>
+
+  <section id="research">
+    <div class="head">
+      <div><div class="kicker">research log</div><h2>Recent breakdowns</h2></div>
+      <p>Every post starts from the primary source: the paper, the filing, the engineering blog. Numbers first, take second.</p>
+    </div>
+    <div class="log">
+      <div class="entry"><div class="date">Nov 29</div><div><h3>Claude rewrote the API that serves Claude<span class="tag">ai eng</span></h3><p>Anthropic moved its Messages API from Python to Rust without taking it offline. 99.6% production match, and an audit that caught 100+ weakened tests.</p></div><div class="num">−70% CPU</div></div>
+      <div class="entry"><div class="date">Nov 26</div><div><h3>The FCC approved a million AI satellites<span class="tag">ai infra</span></h3><p>SpaceX's Starmind, solar-powered compute in orbit. Roughly 50x everything orbiting Earth today, fully deployed by 2040.</p></div><div class="num">1,000,000</div></div>
+      <div class="entry"><div class="date">Nov 24</div><div><h3>AI agents designed a CPU from scratch<span class="tag">hardware</span></h3><p>Architect Labs' Frostbite: new instruction set, spec and circuit by agents. 6.02x on tuning workloads, 3.83x on unseen ones, simulator only.</p></div><div class="num">4.59x perf/W</div></div>
+      <div class="entry"><div class="date">Nov 23</div><div><h3>"Zero data retention" got tested with bait keys<span class="tag">security</span></h3><p>Dragos sent about 2 million prompts carrying fake AWS keys. Some were tried within hours, and OpenRouter pulled 125 endpoints.</p></div><div class="num">2M prompts</div></div>
+      <div class="entry"><div class="date">Nov 21</div><div><h3>Nvidia's record quarter and worst day, same week<span class="tag">markets</span></h3><p>$115.8B in revenue, $130B guided, then −14% in one session. The chips still ship, the story stopped selling.</p></div><div class="num">$115.8B</div></div>
+      <div class="entry"><div class="date">Nov 20</div><div><h3>Anthropic's first close, called by the crowd<span class="tag">odds desk</span></h3><p>$97.17 on day one, about $1.28T, right inside the bracket prediction markets priced at 52.4% while headlines said $2T.</p></div><div class="num">$1.28T</div></div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="head">
+      <div><div class="kicker">motion</div><h2>Every video, a new look</h2></div>
+      <p>I design and animate the videos for my posts myself, with original visuals and licensed music. No templates, no two alike.</p>
+    </div>
+    <div class="vids">
+      <div class="vid"><video src="media/rust.mp4" poster="media/rust.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>Python → Rust</span></div></div>
+      <div class="vid"><video src="media/starmind.mp4" poster="media/starmind.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>1M satellites</span></div></div>
+      <div class="vid"><video src="media/frostbite.mp4" poster="media/frostbite.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>AI-designed CPU</span></div></div>
+      <div class="vid"><video src="media/neon.mp4" poster="media/neon.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>DeFi lending loop</span></div></div>
+      <div class="vid"><video src="media/doorpolicy.mp4" poster="media/doorpolicy.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>RWA chain</span></div></div>
+      <div class="vid"><video src="media/swatchbook.mp4" poster="media/swatchbook.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><span>Community design</span></div></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="head">
+      <div><div class="kicker">work with me</div><h2>What I can do for you</h2></div>
+      <p>Paid posts carry X's paid partnership label. I only take products I can explain honestly to my audience.</p>
+    </div>
+    <div class="svc">
+      <div class="card"><div class="n">01</div><h3>Sponsored post or quote</h3><p>A post or QRT in my own voice, built around one real number or detail of your product, not a pasted press release.</p></div>
+      <div class="card"><div class="n">02</div><h3>Post + custom video</h3><p>The same post with a 20–30s motion video made for it: your story, my design, synced to licensed music.</p></div>
+      <div class="card"><div class="n">03</div><h3>Long breakdown</h3><p>An X Article or thread that walks through how your product works, with the mechanics and the numbers.</p></div>
+      <div class="card"><div class="n">04</div><h3>Ongoing ambassador</h3><p>Weekly content for launches, updates and campaigns, so your story shows up regularly instead of once.</p></div>
+    </div>
+  </section>
+
+  <section id="campaigns">
+    <div class="head">
+      <div><div class="kicker">campaigns</div><h2>Projects I've posted for</h2></div>
+      <p>A selection of brands and protocols I've run campaigns with on X.</p>
+    </div>
+    <div class="brands">
+      <span>Vellum</span><span>GRVT</span><span>SQD</span><span>GMGN</span><span>Halo</span><span>FX100</span><span>RNT Protocol</span><span>MMIX</span><span>Housebets</span><span>Outcome</span><span>Workmate</span><span>over.computer</span><span>QuantAI</span><span>DoubleZero</span><span>ero</span><span>Glider</span>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <div>
+      <div class="kicker" style="color:#8b929a">contact</div>
+      <h2>Got something worth posting about?</h2>
+      <p>Send a short brief: what it is, what you want to say, timing and budget. I reply fastest on Telegram, and my X DMs are open too.</p>
+    </div>
+    <div class="ch">
+      <a href="https://t.me/kaivornxbt" target="_blank" rel="noopener"><b>Telegram</b><span>@kaivornxbt →</span></a>
+      <a href="https://x.com/messages/compose?recipient_id=1831144057059340288" target="_blank" rel="noopener"><b>X DM</b><span>@kaivornxbt →</span></a>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 Kaivorn · localhost:8080</span>
+    <span><a href="https://github.com/kaivornxbt">github.com/kaivornxbt</a></span>
+  </footer>
+</main>
+</body>
+</html>
