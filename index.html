@@ -279,7 +279,7 @@
       <a href="#videos">Videos</a>
       <a href="#services">Services</a>
       <a href="#campaigns">Projects</a>
-      <a class="new" href="#build">Radar<i></i></a>
+      <a class="new" href="#build">Afterlaunch<i></i></a>
     </div>
     <div class="navr">
       <button class="theme" id="theme" aria-label="Toggle dark mode" title="Toggle theme">
@@ -318,7 +318,7 @@
       <div class="row"><span class="k">videos</span><span>made in-house</span></div>
       <div class="row"><span class="k">docs read</span><span>before the post</span></div>
       <div class="row"><span class="k">github</span><a class="gh" href="https://github.com/kaivornxbt" target="_blank" rel="noopener">kaivornxbt ↗</a></div>
-      <div class="row"><span class="k">building</span><a class="gh" href="long-tail-radar/">long tail radar ↗</a></div>
+      <div class="row"><span class="k">building</span><a class="gh" href="afterlaunch/">afterlaunch ↗</a></div>
       <div class="row"><span class="k">sleep</span><span><span class="amb">pending</span> <span class="cursorbar"></span></span></div>
     </div>
   </div>
@@ -362,10 +362,10 @@
 
   <section id="build">
     <div class="head rv">
-      <div><div class="kicker">build · live</div><h2>Long Tail Radar</h2></div>
+      <div><div class="kicker">build · live</div><h2>Afterlaunch</h2></div>
       <p>My own data tool, built for the Coingecko API × Superteam Long-Tail Solana hackathon. Open source, updated every hour.</p>
     </div>
-    <a class="feat rv" href="long-tail-radar/">
+    <a class="feat rv" href="afterlaunch/">
       <div class="txt">
         <div class="live"><i></i><span id="radarUpd">live · hourly</span></div>
         <h3>How many new Solana pools survive their first day?</h3>
@@ -377,9 +377,9 @@
           <div><b class="g" id="rP">–</b><span>pass all 8 checks</span></div>
         </div>
         <div class="tags"><span>Coingecko API</span><span>Solana RPC</span><span>Memo anchors</span><span>open data</span><span>MIT</span></div>
-        <div class="acts"><span class="solid">Open the radar ↗</span><span onclick="event.preventDefault();window.open('https://github.com/kaivornxbt/long-tail-radar','_blank','noopener')">GitHub ↗</span></div>
+        <div class="acts"><span class="solid">Open Afterlaunch ↗</span><span onclick="event.preventDefault();window.open('https://github.com/kaivornxbt/afterlaunch','_blank','noopener')">GitHub ↗</span></div>
       </div>
-      <div class="shot"><img src="long-tail-radar/assets/og.jpg" alt="Long Tail Radar: today's Solana launch funnel" loading="lazy" /></div>
+      <div class="shot"><img src="afterlaunch/assets/og.jpg" alt="Afterlaunch: today's Solana launch funnel" loading="lazy" /></div>
     </a>
   </section>
 
@@ -529,7 +529,7 @@
 </script>
 <script>
   // live numbers for the radar card (same origin, refreshed hourly by the radar's GitHub Action)
-  fetch('long-tail-radar/data/latest.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+  fetch('afterlaunch/data/latest.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
     const f = n => Number(n).toLocaleString('en-US');
     const set = (id, v) => { const el = document.getElementById(id); if (el && v != null) el.textContent = v; };
     set('rL', '~' + (d.est_launches_24h >= 1000 ? Math.round(d.est_launches_24h / 1000) + 'K' : f(d.est_launches_24h)));
